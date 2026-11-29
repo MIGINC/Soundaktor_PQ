@@ -1,0 +1,46 @@
+{
+  "pq-dcc": {
+    "title": "up! app on PQ: driving profile from Lenkhilfe_2 (DCC / drive mode button), A9 diagnostics",
+    "part": "1S0 907 159, SW 0003 (up! GTI app, on a 4H0 907 159 A Gen 2 A9)",
+    "status": "car (Passat B7, A-CAN)",
+    "suffix": "PQ_DCC",
+    "doc": "docs/pq-dcc.md",
+    "flash_id": "FL_1S09071590003",
+    "blocks": {
+      "DB_01DATA": {
+        "in": "3d8df96ca2b8c963e1b66703cf6527fb9174d73f082d1ca5d808707d6ebafecd",
+        "out": "deb08400d02d12c7b27b3745c906a757f685d48e430088e3e5cb899c5b39b26e",
+        "ips": "recipes/pq-dcc/DB_01DATA.ips"
+      }
+    }
+  },
+  "pq-dcc-3profile": {
+    "title": "pq-dcc, plus a sound level per profile: Comfort silent, Normal and Sport stock",
+    "part": "1S0 907 159, SW 0003 (up! GTI app, on a 4H0 907 159 A Gen 2 A9)",
+    "status": "car (Passat B7, A-CAN)",
+    "suffix": "PQ_DCC_3P",
+    "doc": "docs/three-profile.md",
+    "flash_id": "FL_1S09071590003",
+    "blocks": {
+      "DB_01DATA": {
+        "in": "3d8df96ca2b8c963e1b66703cf6527fb9174d73f082d1ca5d808707d6ebafecd",
+        "out": "deb08400d02d12c7b27b3745c906a757f685d48e430088e3e5cb899c5b39b26e",
+        "ips": "recipes/pq-dcc-3profile/DB_01DATA.ips"
+      },
+      "DB_02DATA": [
+        {
+          "in": "0317094c9fedc77bdd05531a35fc8d9b616c446602d060df79028af9164fe2c1",
+          "out": "0b22a02eeb7aba4c93017d6caba4a162015d7e1c71ca3462850e8cdab0187451",
+          "ips": "recipes/pq-dcc-3profile/DB_02DATA_PQMOD.ips",
+          "from": "PQMOD / MODIFIED_3a39f38"
+        },
+        {
+          "in": "05c362c7bf1af55f993653654c49642f02b63482d32820d115b631accbbd7e08",
+          "out": "4d1ec9da7190d75bb01b78e7787abc8586fcf89eaf99e3b7ce0f074263b9253b",
+          "ips": "recipes/pq-dcc-3profile/DB_02DATA_DIESEL.ips",
+          "from": "DIESEL_5500_3a39f38"
+        }
+      ]
+    }
+  }
+}
